@@ -2,11 +2,13 @@
 
 Canonical pattern for connecting an internal service (ARTEMIS, agents, jobs)
 to Voshu Router inference. Established 2026-11-27; replaces the prototype
-file-surgery key, which has been revoked.
+file-surgery key, which has been revoked. Aligned 2026-11-30 with the
+ecosystem canonical client rule in `voshu-ecosystem/skills/router/SKILL.md`;
+where this file differs, the live-verified ecosystem skill wins.
 
 ## The trust model
 
-Voshu Router (CT 171, containerized, `100.98.33.52:8787`) has two tiers:
+Voshu Router (CT 171, Coolify Docker container with host networking; tailnet front `https://voshu-router.mastodon-nase.ts.net`) has two tiers:
 
 - **Operator tier** — loopback on the router host, or `X-Voshu-Admin-Token`.
   Operator-only routes live under `/api/inference/*`: mint/list/revoke keys,
@@ -41,11 +43,11 @@ Rules:
 ## Service configuration
 
 ```
-OPENAI_BASE_URL=http://100.98.33.52:8787/v1
+OPENAI_BASE_URL=https://voshu-router.mastodon-nase.ts.net/v1
 OPENAI_API_KEY=<the sk-mem key>
 ```
 
-OpenAI-compatible. Model inventory: `GET /v1/models` with the key.
+OpenAI-compatible. Model inventory: `GET /v1/models` with the key. Do not hardcode the URL or a model id in source; read both from configuration/runtime inventory. The direct tailnet IP `http://100.98.33.52:8787/v1` is a diagnostic/legacy equivalent, not the new-client contract. The legacy shared proxy key still authenticates for existing callers, but new services must use scoped member keys.
 As of 2026-11-27: 71 models, 21 vision-capable (incl. gemini flash variants).
 
 ## ARTEMIS's key (current)
